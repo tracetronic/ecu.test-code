@@ -1,0 +1,116 @@
+{
+    "$schema": "./taco.schema.json",
+    "parameters": {
+		"modelDir": "Offline-Models"
+    },
+    "tools": {
+        "CONTROLDESK": {
+            "toolName": "MODELDUMMY",
+            "settings": {
+                "modelDir": "${modelDir}"
+            },
+            "ports": {
+                "MDL01": {
+                    "portType": "MODELACCESS",
+                    "implType": "Standard",
+                    "settings": {
+                        "modelFile": "<auto>"
+                    },
+                    "model": {
+                        "Plant model": {
+                            "importSource": 0,
+                            "file": "EV_HV_HiL.sdf"
+                        }
+                    }
+                }
+            }
+        },
+        "INCA": {
+            "toolName": "APPLICATIONDUMMY",
+            "settings": {
+            },
+            "ports": {
+                "APL01": {
+                    "portType": "APPLICATION",
+                    "settings": {
+                    },
+                    "diagnostics": {
+                        "Engine-Control": {
+                            "a2l": "ECU_Data/Engine-Control.a2l",
+                            "loggingEthernetProtocol": "UDP"
+                        }
+                    }
+                },
+                "APL02": {
+                    "portType": "APPLICATION",
+                    "settings": {
+                    },
+                    "diagnostics": {
+                        "Battery-Control": {
+                            "a2l": "ECU_Data/Battery-Control.a2l"
+                        }
+                    },
+                    "application": {
+                        "Engine-Control": {
+                        }
+                    }
+                }
+            }
+        },
+        "VECTOR-HW": {
+            "toolName": "BUSDUMMY",
+            "settings": {
+            },
+            "ports": {
+                "BUS01": {
+                    "portType": "BUSACCESS",
+                    "settings": {
+                    },
+                    "bus-ActiveNode": {
+                        "EPT-CAN": {
+                            "databaseFile": "Bus/Electric_V1.DBC"
+                        }
+                    },
+                    "bus-Manipulation": {
+                        "EPT-CAN": {
+                            "databaseFile": "Bus/Electric_V1.DBC"
+                        }
+                    }
+                }
+            }
+        },
+        "MULTIMEDIA": {
+            "toolName": "MULTIMEDIADUMMY",
+            "settings": {
+            },
+            "ports": {
+                "IMG-IMAGE01": {
+                    "portType": "IMAGE",
+                    "implType": "IMAGE",
+                    "settings": {
+                        "defaultImage": "_Simulation/CarDashboard_P_0.png"
+                    },
+                    "image": {
+                        "CAM": {
+                            "imageFolder": "Electrified vehicle/Instrument Cluster",
+                            "ocrService": "TesseractOCR",
+                            "ocrConfig": {
+                                "ocrData": "['eng', 'deu']"
+                            }
+                        }
+                    }
+                },
+                "AUDIO-AUDIO01": {
+                    "portType": "AUDIO",
+                    "implType": "AUDIO",
+                    "settings": {
+                    },
+                    "audio": {
+                        "CAM": {
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

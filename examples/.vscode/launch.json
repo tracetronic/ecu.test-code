@@ -1,0 +1,54 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "pytest current file",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pytest",
+            "args": ["${file}"],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "pytest entire workspace",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pytest",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "pytest entire workspace, upload to test.guide",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pytest",
+            "args": ["--upload-to-testguide", "--skip-testguide-ssl"],
+            "console": "integratedTerminal",
+            "env": {
+                "TESTGUIDE_URL": "${input:tgUrl}",
+                "TESTGUIDE_PROJECT_ID": "${input:tgPrjId}",
+                "TESTGUIDE_AUTH_KEY": "${input:tgAuthKey}",
+            }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "tgUrl",
+            "type": "promptString",
+            "description": "test.guide URL"
+        },
+        {
+            "id": "tgPrjId",
+            "type": "promptString",
+            "description": "test.guide project ID",
+            "default": "1"
+        },
+        {
+            "id": "tgAuthKey",
+            "type": "promptString",
+            "description": "test.guide authentication key"
+        }
+    ]
+}

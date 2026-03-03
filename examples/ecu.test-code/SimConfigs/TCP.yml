@@ -1,0 +1,9 @@
+mappings:
+-
+    request: '02 fd 80 01 00 00 00 0b 0e 00 bb bb 31 01 00 29 00 00 00'
+    responses: ['02 fd 80 02 00 00 00 05 bb bb 0e 00 00',
+                '02 fd 80 01 00 00 00 0b bb bb 0e 00 71 01 00 29 23 f0 00']
+-
+    request: '02 fd 80 01 00 00 00 07 0e 00 bb bb 22 0b b8'
+    responses: ['02 fd 80 02 00 00 00 05 bb bb 0e 00 00',
+                '02 fd 80 01 00 00 00 08 bb bb 0e 00 62 0b b8 01']

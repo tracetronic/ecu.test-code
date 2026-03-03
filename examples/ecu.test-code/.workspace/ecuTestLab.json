@@ -1,0 +1,28 @@
+{
+  "$schema": "http://127.0.0.1:26673/ecuTestLab.schema.json",
+  "version": 6,
+  "views": {
+    "a8dde1f4-e2b4-4f2d-b450-dc3c8927a6d6": {
+      "name": "default",
+      "settings": {
+        "browserCacheWidgetDataExpiryInSeconds": -1,
+        "gridLayoutCompactType": ""
+      },
+      "widgets": [
+        {
+          "id": "7fe3fc71-e86e-4a12-9738-abcd52e54373",
+          "widget": "welcome",
+          "path": "/gettingstarted.html",
+          "executables": [],
+          "layout": {
+            "w": 36,
+            "h": 28,
+            "x": 0,
+            "y": 0
+          },
+          "color": "#FFFFFF"
+        }
+      ]
+    }
+  }
+}

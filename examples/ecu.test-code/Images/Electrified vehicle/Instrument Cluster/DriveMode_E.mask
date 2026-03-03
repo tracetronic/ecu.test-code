@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MASK height="40" width="34" x="404" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" y="342"/>

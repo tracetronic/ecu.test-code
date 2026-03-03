@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CONFIGURATION format-rev="11" prog-version="2025.4-TRUNK" xmlns="http://www.tracetronic.de/xml/ecu-test" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.tracetronic.de/xml/ecu-test application.configuration.xsd">
+	<COMMON format-rev="4" xsi:type="commonData">
+		<QUERY-TESTER xsi:type="integer">2</QUERY-TESTER>
+	</COMMON>
+	<REPORT format-rev="4" xsi:type="reportData">
+		<REPORT-FORMATES/>
+		<INCLUDE-APPLICATION-LOGS xsi:type="boolean">True</INCLUDE-APPLICATION-LOGS>
+	</REPORT>
+	<EXECUTION-DATA format-rev="2" xsi:type="executionData"/>
+	<MODEL-ACCESS format-rev="1" xsi:type="modelAccessData">
+		<DATA dkey="Plant model">
+			<DVALUE format-rev="1" xsi:type="modelData">
+				<MODEL-DATA-SOURCE xsi:type="integer">0</MODEL-DATA-SOURCE>
+				<MODEL-ACCESS-PORT xsi:type="string">MDL01</MODEL-ACCESS-PORT>
+				<MODEL-FILE xsi:type="string">EV_HV_HiL.sdf</MODEL-FILE>
+				<MODEL-POSITION xsi:type="integer">1</MODEL-POSITION>
+			</DVALUE>
+		</DATA>
+	</MODEL-ACCESS>
+	<ECU-ACCESS format-rev="1" xsi:type="ecuAccessData">
+		<DATA dkey="Battery-Control">
+			<DVALUE format-rev="3" xsi:type="ecuData">
+				<APPLICATION-PORT xsi:type="string">APL02</APPLICATION-PORT>
+				<A2L-FILE format-rev="1" xsi:type="localArtifactReference">
+					<EXPRESSION xsi:type="expressionref">
+						<PATH-EXPRESSION format-rev="2" xsi:type="valueBaseExpression">
+							<VALUE xsi:type="string">ECU_Data/Battery-Control.a2l</VALUE>
+						</PATH-EXPRESSION>
+					</EXPRESSION>
+				</A2L-FILE>
+				<DIAGNOSTIC-SETTINGS xsi:type="diagSettings"/>
+				<ECU-POSITION xsi:type="integer">2</ECU-POSITION>
+				<LOG-ETHERNET-PROTOCOL xsi:type="string">UDP</LOG-ETHERNET-PROTOCOL>
+			</DVALUE>
+		</DATA>
+		<DATA dkey="Engine-Control">
+			<DVALUE format-rev="3" xsi:type="ecuData">
+				<APPLICATION-PORT xsi:type="string">APL01</APPLICATION-PORT>
+				<A2L-FILE format-rev="1" xsi:type="localArtifactReference">
+					<EXPRESSION xsi:type="expressionref">
+						<PATH-EXPRESSION format-rev="2" xsi:type="valueBaseExpression">
+							<VALUE xsi:type="string">ECU_Data/Engine-Control.a2l</VALUE>
+						</PATH-EXPRESSION>
+					</EXPRESSION>
+				</A2L-FILE>
+				<DIAGNOSTIC-PORT xsi:type="string">DIAG-DOIP-SOCKET01</DIAGNOSTIC-PORT>
+				<DIAGNOSTIC-DB xsi:type="string">DiagDB/ttdiagdemoodx.odx</DIAGNOSTIC-DB>
+				<DIAGNOSTIC-DB-VARIANT xsi:type="string">[BASE_VARIANT] TTCU</DIAGNOSTIC-DB-VARIANT>
+				<DIAGNOSTIC-SETTINGS xsi:type="diagSettings">
+					<DOIP-SETTINGS xsi:type="doIpSettings">
+						<TARGET-IP xsi:type="string">127.0.0.1</TARGET-IP>
+						<TARGET-ADDRESS xsi:type="byteStream">
+							<CONTENT xsi:type="string">BB:BB</CONTENT>
+						</TARGET-ADDRESS>
+						<SOURCE-ADDRESS xsi:type="byteStream">
+							<CONTENT xsi:type="string">0E:00</CONTENT>
+						</SOURCE-ADDRESS>
+						<LISTEN-PORT xsi:type="integer">13401</LISTEN-PORT>
+						<DIAG-TIMEOUT-DO-IP xsi:type="integer">2000</DIAG-TIMEOUT-DO-IP>
+					</DOIP-SETTINGS>
+				</DIAGNOSTIC-SETTINGS>
+				<ECU-POSITION xsi:type="integer">1</ECU-POSITION>
+				<LOG-ETHERNET-PROTOCOL xsi:type="string">UDP</LOG-ETHERNET-PROTOCOL>
+			</DVALUE>
+		</DATA>
+	</ECU-ACCESS>
+	<BUS-ACCESS format-rev="1" xsi:type="busAccessData">
+		<DATA dkey="EPT-CAN">
+			<DVALUE format-rev="1" xsi:type="busData">
+				<BUS-ACCESS-PORT-ACTIVENODE xsi:type="string">BUS01</BUS-ACCESS-PORT-ACTIVENODE>
+				<BUS-ACCESS-PORT-SIMULATION xsi:type="string">BUS01</BUS-ACCESS-PORT-SIMULATION>
+				<DATABASE format-rev="1" xsi:type="localArtifactReference">
+					<EXPRESSION xsi:type="expressionref">
+						<PATH-EXPRESSION format-rev="2" xsi:type="valueBaseExpression">
+							<VALUE xsi:type="string">Bus/Electric_V1.DBC</VALUE>
+						</PATH-EXPRESSION>
+					</EXPRESSION>
+				</DATABASE>
+				<BUS-POSITION xsi:type="integer">1</BUS-POSITION>
+			</DVALUE>
+		</DATA>
+	</BUS-ACCESS>
+	<MEDIA-ACCESS xsi:type="mediaAccessData">
+		<DATA dkey="CAM">
+			<DVALUE format-rev="1" xsi:type="mediaData">
+				<IMAGE-PORT xsi:type="string">IMG-IMAGE01</IMAGE-PORT>
+				<IMAGE-FOLDER xsi:type="string">Electrified vehicle/Instrument Cluster</IMAGE-FOLDER>
+				<OCR-CONFIG xsi:type="tesseractOcrConfig">
+					<OCR-SERVICE xsi:type="string">TesseractOCR</OCR-SERVICE>
+					<OCR-PARAMETERS/>
+					<OCR-DATA-LIST>
+						<OCR-DATA xsi:type="ocrData">
+							<OCR-DATA-NAME xsi:type="string">eng</OCR-DATA-NAME>
+						</OCR-DATA>
+						<OCR-DATA xsi:type="ocrData">
+							<OCR-DATA-NAME xsi:type="string">deu</OCR-DATA-NAME>
+						</OCR-DATA>
+					</OCR-DATA-LIST>
+				</OCR-CONFIG>
+			</DVALUE>
+		</DATA>
+	</MEDIA-ACCESS>
+</CONFIGURATION>

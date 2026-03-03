@@ -1,0 +1,455 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$defs": {
+        "strOrParameter": {
+            "anyOf": [
+                {
+                    "type": "string",
+                    "pattern": "^(?!\\$\\{.*\\}$).+"
+                },
+                {
+                    "type": "string",
+                    "pattern": "^\\$\\{.*\\}$"
+                }
+            ]
+        },
+        "intOrParameter": {
+            "anyOf": [
+                {
+                    "type": "integer"
+                },
+                {
+                    "type": "string",
+                    "pattern": "^\\$\\{.*\\}$"
+                }
+            ]
+        },
+        "numberOrParameter": {
+            "anyOf": [
+                {
+                    "type": "number"
+                },
+                {
+                    "type": "string",
+                    "pattern": "^\\$\\{.*\\}$"
+                }
+            ]
+        },
+        "boolOrParameter": {
+            "anyOf": [
+                {
+                    "type": "boolean"
+                },
+                {
+                    "type": "string",
+                    "pattern": "^\\$\\{.*\\}$"
+                }
+            ]
+        }
+
+    },
+    "type": "object",
+    "properties": {
+        "$schema": {
+            "type": "string"
+        },
+        "parameters": {
+            "type": "object"
+        },
+        "host": {
+            "type": "object",
+            "properties": {
+                "local": {
+                    "type": "object",
+                    "properties": {
+                        "basePath": {
+                            "$ref": "#/$defs/strOrParameter"
+                        }
+                    },
+                    "required": [
+                        "basePath"
+                    ],
+                    "additionalProperties": false
+                }
+            },
+            "required": [
+                "local"
+            ],
+            "additionalProperties": false
+        },
+        "tools": {
+            "type": "object",
+            "patternProperties": {
+                "^(?!\\$\\{.*\\}$).*": {
+                    "type": "object",
+                    "properties": {
+                        "toolName": {
+                            "type": "string",
+                            "enum": ["MODELDUMMY", "APPLICATIONDUMMY", "BUSDUMMY", "MULTIMEDIADUMMY"]
+                        },
+                        "startOption": {
+                            "type": "string"
+                        },
+                        "startPriority": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9
+                        },
+                        "settings": {
+                            "type": "object"
+                        },
+                        "ports": {
+                            "type": "object",
+                            "patternProperties": {
+                                "^(?!\\$\\{.*\\}$).*": {
+                                    "type": "object",
+                                    "properties": {
+                                        "portType": {
+                                            "type": "string",
+                                            "enum": ["MODELACCESS", "APPLICATION", "BUSACCESS", "IMAGE", "AUDIO"]
+                                        },
+                                        "implType": {
+                                            "type": "string",
+                                            "enum": ["Standard", "IMAGE", "AUDIO", "GENERIC"]
+                                        },
+                                        "settings": {
+                                            "type": "object"
+                                        },
+                                        "model": { 
+                                            "type": "object",
+                                            "patternProperties": {
+                                                "^(?!\\$\\{.*\\}$).*": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "importSource": {
+                                                            "type": "integer",
+                                                            "enum": [0, 1, 2]
+                                                        },
+                                                        "file": { "$ref": "#/$defs/strOrParameter" }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "failureSimulation": { 
+                                            "type": "object",
+                                            "patternProperties": {
+                                                "^(?!\\$\\{.*\\}$).*": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "file": { "$ref": "#/$defs/strOrParameter" }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "functionAccess": { 
+                                            "type": "object",
+                                            "patternProperties": {
+                                                "^(?!\\$\\{.*\\}$).*": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "file": { "$ref": "#/$defs/strOrParameter" }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "application": { 
+                                            "type": "object",
+                                            "patternProperties": {
+                                                "^(?!\\$\\{.*\\}$).*": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "a2l": { "$ref": "#/$defs/strOrParameter" },
+                                                        "applicationHexFile": { "$ref": "#/$defs/strOrParameter" },
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "debugging": { 
+                                            "type": "object",
+                                            "patternProperties": {
+                                                "^(?!\\$\\{.*\\}$).*": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "debuggingElfFile": { "$ref": "#/$defs/strOrParameter" },
+                                                        "debuggingHexFile": { "$ref": "#/$defs/strOrParameter" },
+                                                        "debuggingUseHexFileFromApplication": { "$ref": "#/$defs/boolOrParameter" }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "diagnostics": { 
+                                            "type": "object",
+                                            "patternProperties": {
+                                                "^(?!\\$\\{.*\\}$).*": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "diagnosticDb": { "$ref": "#/$defs/strOrParameter" },
+                                                        "ecuVariant": { "$ref": "#/$defs/strOrParameter" }
+
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "dts": { 
+                                            "type": "object",
+                                            "patternProperties": {
+                                                "^(?!\\$\\{.*\\}$).*": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "diagnosticsLogicalLink": { "$ref": "#/$defs/strOrParameter" }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "ediabas": { 
+                                            "type": "object",
+                                            "patternProperties": {
+                                                "^(?!\\$\\{.*\\}$).*": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "diagnosticsSgbdFile": { "$ref": "#/$defs/strOrParameter" },
+                                                        "ediabasCertificateFile": { "$ref": "#/$defs/strOrParameter" },
+                                                        "ediabasNetworkProtocol": { "$ref": "#/$defs/strOrParameter" }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "logging": { 
+                                            "type": "object",
+                                            "patternProperties": {
+                                                "^(?!\\$\\{.*\\}$).*": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "loggingProtocol": { "enum": ["DLT (non-verbose)", "DLT (verbose)"] },
+                                                        "loggingDltFilterFile": { "$ref": "#/$defs/strOrParameter" },
+                                                        "loggingDatabase": { "$ref": "#/$defs/strOrParameter" },
+                                                        "loggingEcu": { "$ref": "#/$defs/strOrParameter" },
+                                                        "loggingEthernetProtocol": { "enum": ["TCP", "UDP"] },
+                                                        "loggingEthernetIp": { "$ref": "#/$defs/strOrParameter" },
+                                                        "loggingEthernetPort": { "$ref": "#/$defs/intOrParameter" }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "image": { 
+                                            "type": "object",
+                                            "patternProperties": {
+                                                "^(?!\\$\\{.*\\}$).*": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "imageFolder": { "$ref": "#/$defs/strOrParameter" },
+                                                        "ocrService": { "$ref": "#/$defs/strOrParameter" },
+                                                        "ocrData": { "$ref": "#/$defs/strOrParameter" }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "audio": { 
+                                            "type": "object",
+                                            "patternProperties": {
+                                                "^(?!\\$\\{.*\\}$).*": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "bus-ActiveNode": { 
+                                            "type": "object",
+                                            "patternProperties": {
+                                                "^(?!\\$\\{.*\\}$).*": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "channel": { "$ref": "#/$defs/strOrParameter" },
+                                                        "databaseArtifactReference": { "$ref": "#/$defs/strOrParameter" },
+                                                        "databaseFile": { "$ref": "#/$defs/strOrParameter" },
+                                                        "protocol": { "$ref": "#/$defs/strOrParameter" }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "bus-Manipulation": { 
+                                            "type": "object",
+                                            "patternProperties": {
+                                                "^(?!\\$\\{.*\\}$).*": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "channel": { "$ref": "#/$defs/strOrParameter" },
+                                                        "databaseArtifactReference": { "$ref": "#/$defs/strOrParameter" },
+                                                        "databaseFile": { "$ref": "#/$defs/strOrParameter" },
+                                                        "protocol": { "$ref": "#/$defs/strOrParameter" }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "bus-Service": { 
+                                            "type": "object",
+                                            "patternProperties": {
+                                                "^(?!\\$\\{.*\\}$).*": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "channel": { "$ref": "#/$defs/strOrParameter" },
+                                                        "databaseArtifactReference": { "$ref": "#/$defs/strOrParameter" },
+                                                        "databaseFile": { "$ref": "#/$defs/strOrParameter" },
+                                                        "protocol": { "$ref": "#/$defs/strOrParameter" }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "allOf": [
+                                        {
+                                            "if": {
+                                                "properties": {
+                                                    "portType": { "const": "MODELACCESS" }
+                                                }
+                                            },
+                                            "then": {
+                                                "properties": {
+                                                    "settings": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "modelFile": { "$ref": "#/$defs/strOrParameter" },
+                                                            "modelOnlineQuerySupport": { "$ref": "#/$defs/boolOrParameter" },
+                                                            "writeSignals": { "$ref": "#/$defs/boolOrParameter" },
+                                                            "domainProperty": { "enum": ["Action", "Evaluation", "Translation"] }
+                                                        },
+                                                        "additionalProperties": false
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "if": {
+                                                "properties": {
+                                                    "portType": { "const": "APPLICATION" }
+                                                }
+                                            },
+                                            "then": {
+                                                "properties": {
+                                                    "settings": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "a2lFile": { "$ref": "#/$defs/strOrParameter" },
+                                                            "defaultRaster": { "$ref": "#/$defs/strOrParameter" },
+                                                            "device": { "$ref": "#/$defs/strOrParameter" },
+                                                            "hexFile": { "$ref": "#/$defs/strOrParameter" },
+                                                            "onlineQuerySupported": { "$ref": "#/$defs/`boolOrParameter" }
+                                                        },
+                                                        "additionalProperties": false
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "if": {
+                                                "properties": {
+                                                    "portType": { "const": "BUSACCESS" }
+                                                }
+                                            },
+                                            "then": {
+                                                "properties": {
+                                                    "settings": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "busDb": { "$ref": "#/$defs/strOrParameter" },
+                                                            "busType": { "$ref": "#/$defs/strOrParameter" }
+                                                        },
+                                                        "additionalProperties": false
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "if": {
+                                                "properties": {
+                                                    "portType": { "const": "IMAGE" }
+                                                }
+                                            },
+                                            "then": {
+                                                "properties": {
+                                                    "settings": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "defaultImage": { "$ref": "#/$defs/strOrParameter" },
+                                                            "unitTestMode": { "$ref": "#/$defs/boolOrParameter" }
+                                                        },
+                                                        "additionalProperties": false
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "if": {
+                                                "properties": {
+                                                    "portType": { "const": "AUDIO" }
+                                                }
+                                            },
+                                            "then": {
+                                                "properties": {
+                                                    "settings": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "channels": { "$ref": "#/$defs/intOrParameter" },
+                                                            "choiceSourceType": { "enum": ["Reference file", "Generated"] },
+                                                            "enablePlayback": { "$ref": "#/$defs/boolOrParameter" },
+                                                            "freq": { "$ref": "#/$defs/numberOrParameter" },
+                                                            "genFunc": { "enum": ["Sine", "Triangle", "Rectangle"] }
+                                                        },
+                                                        "additionalProperties": false
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "allOf": [
+                        {
+                            "if": {
+                                "properties": {
+                                    "toolName": { "const": "MODELDUMMY" }
+                                }
+                            },
+                            "then": {
+                                "properties": {
+                                    "settings": {
+                                        "type": "object",
+                                        "properties": {
+                                            "toolAccessTimeout": { "$ref": "#/$defs/intOrParameter" },
+                                            "modelDir": { "$ref": "#/$defs/strOrParameter" },
+                                            "domainProperty": { "$ref": "#/$defs/strOrParameter" },
+                                            "execDelay": { "$ref": "#/$defs/intOrParameter"  }
+                                        },
+                                        "additionalProperties": false
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "if": {
+                                "properties": {
+                                    "toolName": { "const": "APPLICATIONDUMMY" }
+                                }
+                            },
+                            "then": {
+                                "properties": {
+                                    "settings": {
+                                        "type": "object",
+                                        "properties": {
+                                            "toolAccessTimeout": { "$ref": "#/$defs/intOrParameter" },
+                                            "devices": { "$ref": "#/$defs/strOrParameter" }
+                                        },
+                                        "additionalProperties": false
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}
