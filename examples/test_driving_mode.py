@@ -31,6 +31,8 @@ def test_driving_mode():
         bus_driving_mode = ta.bus_signal("EPT-CAN/ELECTRIC_POWER_TRAIN/CONTROL_SIGNALS_BUS/CONTROL_SIGNALS_BUS/DRIVING_MODE")
         model_driving_mode = ta.model_var("Plant model/Model Root/CTRL_VEH/DriveMode [0|1|2|3|4]/Value")
         inca_check_connection = ta.job("INCA/CheckAllConnections")
+        bus_send_frame = ta.job("BUS01/SendFrame")
+        bus_read_frame = ta.job("BUS01/ReadFrame")
 
         rec = ta.recording("C:\\temp\\recording", [terminal, model_driving_mode])
 
@@ -47,6 +49,12 @@ def test_driving_mode():
             model_driving_mode.write(1)
             assert bus_driving_mode.read() == model_driving_mode.read() == 1
             rec.stop()
+
+            # using jobs with binary data
+            frameId = 0x1f4
+            frameData = b'\x12\x34\x56\x78\xab\xcd\xef\x12'
+            bus_send_frame(frameId, frameData)
+            assert(bus_read_frame(frameId) == frameData)
 
             # create a second recording
             rec.start()
