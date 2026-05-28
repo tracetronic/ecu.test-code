@@ -1,7 +1,7 @@
 import os
 import pytest
 from ecutest.lifecycle import EcuTestController
-from ecutest.toolaccess import ToolAccess
+from ecutest.toolaccess import ToolAccess, Map
 
 @pytest.fixture(scope="module", autouse=True)
 def setup_ecutest():
@@ -27,6 +27,7 @@ def test_driving_mode():
     with ta.init():
         # declare/ register variables
         terminal = ta.model_var("Plant model/Model Root/TERMS/Term30 [0|1]/Value")
+        engine_params = ta.calib_var('Engine-Control/KFZW_GKF')
         battery_soc = ta.meas_var("Battery-Control/SoC")
         bus_driving_mode = ta.bus_signal("EPT-CAN/ELECTRIC_POWER_TRAIN/CONTROL_SIGNALS_BUS/CONTROL_SIGNALS_BUS/DRIVING_MODE")
         model_driving_mode = ta.model_var("Plant model/Model Root/CTRL_VEH/DriveMode [0|1|2|3|4]/Value")
@@ -55,6 +56,16 @@ def test_driving_mode():
             frameData = b'\x12\x34\x56\x78\xab\xcd\xef\x12'
             bus_send_frame(frameId, frameData)
             assert(bus_read_frame(frameId) == frameData)
+
+            # working with complex data types (Vector, Curve, Matrix, Map)
+            m = Map(x_axis=[0, 10], y_axis=[11, 22, 33], values=[[0.1, 0.2, 0.3], [1.5, 2.5, 3.5]])
+            engine_params.write(m)
+            m2 = engine_params.read()
+            assert m2.shape == (2, 3)
+            assert m2.values[0][0] == 0.1
+            assert m2.x_axis[0] == 0
+            assert m2.y_axis[0] == 11
+            assert m2 == m  # equality check of the whole map checks values and both axes
 
             # create a second recording
             rec.start()
